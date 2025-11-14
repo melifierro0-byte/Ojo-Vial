@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ojo Vial</title>
+
+<style>
+
+  header {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  header img {
+    width: 230px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    background: transparent;
+  }
+  /* === ESTILO BASE USADO EN TUS OTROS JUEGOS === */
+  body {
+    font-family: sans-serif;
+    background: #eef2f7;
+    color: #1b2e4a;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    color: #1b2e4a;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+  }
+
+  p{
+    color: #1b2e4a;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+
+  /* === GAME CONTAINER === */
+  #container {
+    background: white;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .scene {
+    display: none;
+  }
+
+  .scene.active {
+    display: block;
+  }
+
+  .scene img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+
+  textarea {
+    width: 95%;
+    height: 85px;
+    padding: 10px;
+    margin-top: 12px;
+    border-radius: 15px;
+    border: 2px solid #1b2e4a;
+    resize: none;
+    background: #ffffffdd;
+    font-family: inherit;
+  }
+
+  button {
+    background: #F7B923;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin-top: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  }
+
+  button:hover {
+    background: #e67e00;
+  }
+
+    .info-box {
+    background-color: rgba(85, 152, 239, 0.23);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+  }
+
+
+  /* === PANTALLA FINAL === */
+  #final {
+    display: none;
+    background: white;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+  }
+
+  #final ul {
+    text-align: left;
+    padding-left: 20px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+
+<body>
+  <header>
+    <img src="https://i.postimg.cc/jjhKsB9K/logo.png" alt="Logo Ruta de la Mente">
+  </header>
+
+<div id="container">
+
+<h1>Ojo Vial</h1>
+
+  <section id="page1">
+    <div class="info-box">
+      <p>Observa cada imagen y escribe debajo la infracción que identifiques.</p>
+    </div>
+  </section>
+
+
+  <!-- Escena 1 -->
+  <div class="scene active" data-index="0">
+    <img src="https://i.postimg.cc/ThfntzVH/567147-20131106131017.jpg" alt="Escena 1">
+      <div class="info-box">
+        <p><b>Describe la infracción:</b></p>
+        <textarea id="answer3" placeholder="Escribe aquí tu observación..."></textarea>
+      </div>
+  </div>
+
+  <!-- Escena 2 -->
+  <div class="scene" data-index="1">
+    <img src="https://i.postimg.cc/dDwG5b2p/infracciones-de-motociclistas-KIOZFVXJ4BHAXCVG5P6ZV2HTAA.avif" alt="Escena 2">
+      <div class="info-box">
+        <p><b>Describe la infracción:</b></p>
+        <textarea id="answer3" placeholder="Escribe aquí tu observación..."></textarea>
+      </div>
+  </div>
+
+  <!-- Escena 3 -->
+  <div class="scene" data-index="2">
+    <img src="https://i.postimg.cc/23rn0sQt/motociclistas-en-colombia-se-exponen-a-multa-por-llevar-mxs-de-un-pasajero-1-jpg-384658736.webp" alt="Escena 3">
+      <div class="info-box">
+        <p><b>Describe la infracción:</b></p>
+        <textarea id="answer3" placeholder="Escribe aquí tu observación..."></textarea>
+      </div>
+  </div>
+
+  <button id="nextBtn">Siguiente imagen ➡️</button>
+</div>
+
+<div id="final">
+  <h2>Reflexión final</h2>
+  <p>Estas fueron tus observaciones:</p>
+  <ul id="answersList"></ul>
+  
+  <p><b>Pregunta filosófica:</b><br>
+  ¿Crees que respetar las normas de tránsito depende solo del miedo a recibir una multa, o de la conciencia sobre el valor de la vida y la convivencia?</p>
+
+  <p>Escribe tu reflexión personal y tómale una foto o captura a tus respuestas</p>
+  <p><b>Instrucción:</b> Envía la foto a la persona que te compartió este juego.</p>
+</div>
+<script>
+const scenes = document.querySelectorAll('.scene');
+const nextBtn = document.getElementById('nextBtn');
+const final = document.getElementById('final');
+const answersList = document.getElementById('answersList');
+let current = 0;
+
+nextBtn.addEventListener('click', () => {
+  const currentTextarea = scenes[current].querySelector('textarea');
+  const resp = currentTextarea.value.trim();
+
+  if (!resp) {
+    alert("Por favor, escribe tu observación antes de continuar.");
+    return;
+  }
+
+  scenes[current].classList.remove('active');
+  current++;
+
+  if (current < scenes.length) {
+    scenes[current].classList.add('active');
+  } else {
+    showResults();
+  }
+});
+
+function showResults() {
+  document.getElementById('container').style.display = "none";
+  final.style.display = "block";
+
+  for (let i = 0; i < scenes.length; i++) {
+    const resp = scenes[i].querySelector('textarea').value.trim();
+    const li = document.createElement('li');
+    li.textContent = `Imagen ${i + 1}: "${resp}"`;
+    answersList.appendChild(li);
+  }
+}
+</script>
+
+</body>
+</html>
